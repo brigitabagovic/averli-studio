@@ -1,0 +1,43 @@
+/* AVERLI Journal · urednička animacija (višekratna komponenta).
+   Upotreba: <figure class="jn-motion" data-cycle="8" data-hold=".88" data-still="a|both"> s .mo-stage (SVG .mo-d za računalo, .mo-m za mobitel),
+   figcaption .mo-cap i gumbom .mo-toggle. Elementi se animiraju prema --p (0–1, napredak ciklusa) koji postavlja journal-motion.js:
+   .mo-draw (crtanje linije, uz pathLength="1") i .mo-fade (pojavljivanje), s --a (početak) i --d (trajanje) kao udjelima ciklusa.
+   Bez JS-a i uz prefers-reduced-motion prikazuje se statičan završni kadar (--p = data-hold). */
+.jn-motion{--p:.88;--o:1;margin:56px 0 60px;padding:0}
+.mo-stage{position:relative;background:#0E0E0F;overflow:hidden}
+.mo-stage svg{display:block;width:100%;height:auto;opacity:var(--o);font-family:Switzer,"Switzer Placeholder",Arial,sans-serif}
+.mo-stage .mo-m{display:none}
+@media(max-width:560px){.mo-stage .mo-d{display:none}.mo-stage .mo-m{display:block}}
+
+.mo-fade,.mo-draw{--k:clamp(0,(var(--p) - var(--a,0)) / var(--d,.1),1);--e:calc(var(--k) * var(--k) * (3 - 2 * var(--k)))}
+.mo-fade{opacity:var(--e)}
+.mo-draw{stroke-dasharray:1 1;stroke-dashoffset:calc(1 - var(--e))}
+
+.mo-l{fill:none;stroke:#F8F6F1;stroke-width:1.3;stroke-linecap:square}
+.mo-m .mo-l{stroke-width:1.8}
+.mo-soft{stroke:#D0CCC7;stroke-opacity:.5}
+.mo-dash{fill:none;stroke:#D0CCC7;stroke-opacity:.7;stroke-width:1.3;stroke-dasharray:6 8}
+.mo-m .mo-dash{stroke-width:1.8;stroke-dasharray:8 10}
+.mo-b{fill:#7A1721}
+.mo-bl{fill:none;stroke:#7A1721;stroke-width:3}
+.mo-t{fill:#F8F6F1;font-size:15px;letter-spacing:.16em;font-weight:400}
+.mo-m .mo-t{font-size:21px;letter-spacing:.12em}
+.mo-f{fill:#D0CCC7;fill-opacity:.85}
+
+.jn-motion[data-v="a"] .mo-vb,.jn-motion[data-v="b"] .mo-va{display:none}
+
+.mo-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;margin-top:14px}
+.mo-cap{margin:0;max-width:600px;font-size:14px;line-height:22px;color:#545454}
+.mo-cap strong{color:#0d0d0d;font-weight:500}
+/* Pauza: klik ili dodir na animaciju, ili mala ikona u kutu (gumb s aria-label, dostupan tipkovnici). Ikona je prigušena i jasnija na hover, fokus i dok je animacija zaustavljena. */
+.jn-motion,.jn-player{position:relative}
+.mo-stage,.cv-stage{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mo-toggle{position:absolute;top:8px;right:8px;z-index:2;appearance:none;margin:0;width:36px;height:36px;padding:0;border:0;background:transparent;font-size:0;color:transparent;cursor:pointer;opacity:.38;transition:opacity .25s}
+.mo-toggle::before,.mo-toggle::after{content:"";position:absolute;top:13px;width:3px;height:10px;background:#F8F6F1}
+.mo-toggle::before{left:14px}.mo-toggle::after{left:19px}
+.mo-toggle[aria-pressed="true"]::before{left:15px;top:13px;width:0;height:0;background:none;border-style:solid;border-width:5px 0 5px 9px;border-color:transparent transparent transparent #F8F6F1}
+.mo-toggle[aria-pressed="true"]::after{display:none}
+.mo-toggle:hover,.mo-toggle:focus-visible,.mo-toggle[aria-pressed="true"],.jn-motion:hover .mo-toggle,.jn-player:hover .mo-toggle{opacity:.9}
+.mo-toggle:focus-visible{outline:1px solid #F8F6F1;outline-offset:-4px}
+.mo-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media(max-width:560px){.jn-motion{margin:40px -20px 46px}.mo-bar{padding:0 20px}}

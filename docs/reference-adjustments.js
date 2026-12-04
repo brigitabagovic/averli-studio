@@ -967,7 +967,7 @@ function setPageMeta(m){
     if(EMAIL)contactItems.push('<li><a class="ft-a ft-row" href="mailto:'+EMAIL+'">'+ICON_MAIL+'<span>'+esc(EMAIL)+'</span></a></li>');
     if(WA)contactItems.push('<li><a class="ft-a ft-row" href="https://wa.me/'+WA+'" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp '+esc(WAD||WA)+' (opens in a new tab)">'+ICON_WA+'<span>'+esc(WAD||WA)+'</span></a></li>');
     if(PHONE)contactItems.push('<li><a class="ft-a" href="tel:'+tel+'" aria-label="Call '+PHONE+'">Phone</a></li>');
-    return '<div class="ft-col"><p class="ft-k">Studio</p><ul>'+link('Home','/')+link('Projects','/','work')+link('About','/about')+'</ul></div>'
+    return '<div class="ft-col"><p class="ft-k">Studio</p><ul>'+link('Home','/')+link('Projects','/','work')+link('About','/about')+'<li><a class="ft-a" href="/hr/journal/">Journal</a></li></ul></div>'
       +'<div class="ft-col"><p class="ft-k">Services</p><ul>'+link('Social Media &amp; Content','/','services-social')+link('Campaigns &amp; Meta Advertising','/','services-campaigns')+link('Web, UX &amp; SEO','/','services-seo')+link('Branding &amp; Graphic Design','/','services-branding')+'</ul></div>'
       +'<div class="ft-col"><p class="ft-k">Contact</p><ul>'+contactItems.join('')+'</ul></div>'
       +'<div class="ft-legal"><a class="ft-a" href="'+BASE+'/privacy-policy/" data-averli-legal>Privacy Policy</a><a class="ft-a" href="'+BASE+'/cookie-policy/" data-averli-legal>Cookie Policy</a><a class="ft-a" href="'+BASE+'/legal-notice/" data-averli-legal>Legal Notice</a><button type="button" class="ft-a ft-btn" data-averli-consent-open>Cookie settings</button></div>';
@@ -1405,4 +1405,27 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   let q=0;const sched=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;run()})};
   new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+
+/* AVERLI Journal · stavka u glavnoj navigaciji.
+   Klonira postojeću stavku „About” (isti stil i animacija slova) i umeće „Journal” odmah iza nje. */
+(function(){
+  var LABEL='Journal', HREF='/hr/journal/';
+  function addNav(){
+    document.querySelectorAll('[data-framer-name="About"][name="About"]').forEach(function(box){
+      if(box.getAttribute('data-averli-journal-done'))return;
+      var c=box.cloneNode(true);
+      c.setAttribute('data-averli-journal','');c.setAttribute('data-framer-name','Journal');c.setAttribute('name','Journal');
+      c.querySelectorAll('a').forEach(function(a){a.setAttribute('href',HREF);a.setAttribute('name','Journal');a.removeAttribute('data-ct-nav');a.removeAttribute('data-ct-hash');});
+      c.querySelectorAll('p[class^="rolling-text-inner"]').forEach(function(p){
+        var tpl=p.querySelector('span');if(!tpl)return;var st=tpl.getAttribute('style')||'';
+        p.textContent='';LABEL.split('').forEach(function(ch){var s=document.createElement('span');s.setAttribute('style',st);s.textContent=ch;p.appendChild(s);});
+      });
+      box.setAttribute('data-averli-journal-done','1');
+      box.parentNode.insertBefore(c,box.nextSibling);
+    });
+  }
+  var t=0;function sched(){if(t)return;t=requestAnimationFrame(function(){t=0;addNav();});}
+  new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addNav);else addNav();
 })();

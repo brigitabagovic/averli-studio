@@ -1,0 +1,78 @@
+/* AVERLI Journal. Nadograđuje legal.css: ista paleta (#0d0d0d, #F8F6F1, #7A1721) i ista veličina teksta. */
+.jn-skip{position:absolute;left:-9999px;top:0;background:#F8F6F1;color:#0d0d0d;padding:12px 18px;z-index:10;text-decoration:none}
+.jn-skip:focus{left:12px;top:12px;outline:2px solid #7A1721}
+.jn-main{max-width:820px;margin:0 auto;padding:90px 24px 120px}
+.jn-crumbs{font-size:13px;line-height:18px;letter-spacing:1px;text-transform:uppercase;color:#545454;margin:0 0 38px}
+.jn-crumbs a{color:#545454;text-decoration:none;border-bottom:1px solid #D6D0C9}
+.jn-crumbs a:hover,.jn-crumbs a:focus-visible{color:#7A1721;border-color:#7A1721}
+.jn-head{margin:0 0 50px}
+.jn-h{margin:0;font-size:clamp(30px,4.2vw,50px);line-height:1.08;font-weight:300;letter-spacing:-.01em;text-wrap:balance}
+.jn-lead{margin:22px 0 0;font-size:18px;line-height:28px;color:#333;max-width:620px}
+.jn-body{max-width:680px}
+.jn-body p,.jn-body li{font-size:18px;line-height:30px;letter-spacing:.1px;color:#262626}
+.jn-body p{margin:0 0 20px}
+.jn-body h2{margin:0 0 18px;font-size:13px;line-height:17px;letter-spacing:1.2px;text-transform:uppercase;color:#7A1721;font-weight:500}
+.jn-body section{padding:36px 0 14px;margin:0;border-top:1px solid #D6D0C9;scroll-margin-top:24px}
+.jn-body ul,.jn-body ol{margin:0 0 22px;padding-left:24px}
+.jn-body li{margin:0 0 10px}
+.jn-body strong{font-weight:600}
+.jn-body a{text-decoration:underline;text-decoration-color:#7A1721;text-underline-offset:3px}
+.jn-intro p:first-child{font-size:21px;line-height:33px;color:#0d0d0d}
+.jn-cta{margin:56px 0 0;padding:30px 30px;border:1px solid #D6D0C9;background:#F8F6F1;display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between}
+.jn-cta p{margin:0;font-size:18px;line-height:28px;color:#0d0d0d;max-width:420px}
+.jn-cta .lg-btn{text-decoration:none}
+.jn-list{list-style:none;margin:0;padding:0;border-top:1px solid #D6D0C9}
+.jn-list li{border-bottom:1px solid #D6D0C9}
+.jn-list a{display:block;padding:30px 0;text-decoration:none;color:#0d0d0d}
+.jn-list a:hover .jn-t,.jn-list a:focus-visible .jn-t{color:#7A1721}
+.jn-list a:focus-visible{outline:2px solid #7A1721;outline-offset:4px}
+.jn-list .lg-k{display:block;margin:0 0 10px}
+.jn-t{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:300}
+.jn-d{display:block;margin:10px 0 0;font-size:16px;line-height:25px;color:#545454;max-width:620px}
+@media(max-width:700px){.jn-main{padding:56px 20px 80px}.jn-body p,.jn-body li{font-size:17px;line-height:28px}.jn-cta{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* J-006 */
+.jn-preview{margin:0 0 34px;padding:12px 16px;border:1px dashed #7A1721;color:#7A1721;font-size:13px;line-height:20px;letter-spacing:.4px}
+.jn-sources{font-size:15px!important;line-height:24px!important;color:#545454!important}
+.jn-sources li{font-size:15px!important;line-height:24px!important;color:#545454!important;word-break:break-word}
+.jn-summary p{padding-left:18px;border-left:2px solid #D6D0C9}
+.jn-meta-line{margin:16px 0 0;font-size:14px;line-height:20px;letter-spacing:.6px;color:#545454}
+
+/* Web-font Switzer (iste datoteke kao naslovnica; legal.css ga ne učitava) */
+@font-face{font-family:Switzer;src:url("/assets/reference-9e9441f45627fd3e6ad6.woff2") format("woff2");font-display:swap;font-style:normal;font-weight:300}
+@font-face{font-family:Switzer;src:url("/assets/reference-ce38aa90da1b23314474.woff2") format("woff2");font-display:swap;font-style:normal;font-weight:400}
+@font-face{font-family:Switzer;src:url("/assets/reference-cfab7610f8aee35e4aa2.woff2") format("woff2");font-display:swap;font-style:normal;font-weight:500}
+@font-face{font-family:Switzer;src:url("/assets/reference-8f06c60729f6c06ed368.woff2") format("woff2");font-display:swap;font-style:normal;font-weight:600 700}
+@font-face{font-family:Switzer;src:url("/assets/reference-c879b1a432ae97b3bbbc.woff2") format("woff2");font-display:swap;font-style:italic;font-weight:300}
+@font-face{font-family:Switzer;src:url("/assets/reference-08704f749a9fc04fb2d0.woff2") format("woff2");font-display:swap;font-style:italic;font-weight:400}
+@font-face{font-family:"Switzer Placeholder";src:local("Arial");ascent-override:96.67%;descent-override:24.66%;line-gap-override:8.88%;size-adjust:101.38%}
+
+/* Naslovna slika članka i napomena o izvorima */
+.jn-cover{margin:0 0 48px;background:#0E0E0F}
+.jn-cover img{display:block;width:100%;height:auto}
+/* Animirana naslovnica „zaustavljen trailer” (journal-cover.js); bez JS-a i uz smanjeno kretanje ostaje završni kadar 02:29 / 02:30 */
+.jn-player{background:none}
+.cv-stage{position:relative;background:#0E0E0F;overflow:hidden}
+.cv-grain{position:absolute;inset:0;pointer-events:none;opacity:0;background-size:180px 180px}
+.cv-grain.on{opacity:.055}
+.cv-stage svg{display:block;width:100%;height:auto;font-family:Switzer,"Switzer Placeholder",Arial,sans-serif}
+.cv-stage .cv-m{display:none}
+.cv-k{fill:#D0CCC7;fill-opacity:.8;letter-spacing:.18em;font-weight:400}
+.cv-tc{fill:#F8F6F1;font-weight:400;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.cv-f{fill:#D0CCC7;fill-opacity:.8}
+@media(max-width:560px){.cv-stage .cv-d{display:none}.cv-stage .cv-m{display:block}}
+.jn-ps{margin:32px 0 0!important;padding-top:18px;border-top:1px solid #D6D0C9;max-width:560px;font-size:15px!important;line-height:24px!important;color:#545454!important}
+.jn-note{margin:18px 0 0!important;font-size:14px!important;line-height:22px!important;color:#545454!important}
+.jn-list time{letter-spacing:inherit}
+
+/* Zaglavlje na mobitelu: logotip u jednom retku, navigacija uz njega */
+.lg-logo{white-space:nowrap}
+@media(max-width:560px){
+.lg-top{padding:18px 20px;gap:16px}
+.lg-nav{gap:18px;flex-wrap:nowrap}
+.lg-back{font-size:11px;letter-spacing:.9px;white-space:nowrap}
+.lg-logo{font-size:13px;letter-spacing:1.3px}
+.jn-cover{margin:0 0 34px}
+}
+.jn-dek{margin:18px 0 0;font-size:22px;line-height:31px;font-weight:300;color:#333;max-width:620px}
+@media(max-width:560px){.jn-dek{font-size:19px;line-height:27px}}
