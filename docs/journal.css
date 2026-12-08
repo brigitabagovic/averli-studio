@@ -76,3 +76,34 @@
 }
 .jn-dek{margin:18px 0 0;font-size:22px;line-height:31px;font-weight:300;color:#333;max-width:620px}
 @media(max-width:560px){.jn-dek{font-size:19px;line-height:27px}}
+
+/* ---------- Journal: popis članaka (uređivačko zaglavlje + istaknuti članak), prefiks jx- ----------
+   Ponovno upotrebljivo: za novi članak kopirati <article class="jx-feat"> (naslovnica lijevo, tekst desno). */
+@font-face{font-family:"Bodoni Moda";src:url("/assets/fonts/BodoniModa-Variable.ttf") format("truetype");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url("/assets/fonts/BodoniModa-Italic-Variable.ttf") format("truetype");font-weight:400 900;font-style:italic;font-display:swap}
+.jx-main{padding:0;margin:0}
+.jx-wrap{max-width:1329px;margin:0 auto;padding:0 48px}
+.jx-mast{background:#F8F6F1}
+.jx-mast .jx-wrap{padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(56px,7vw,96px)}
+.jx-k{margin:0 0 clamp(18px,2.4vw,30px);font-size:13px;line-height:17px;letter-spacing:3px;text-transform:uppercase;color:#7A1721;font-weight:400}
+.jx-h{margin:0 0 0 -.04em;font-family:"Bodoni Moda",Georgia,"Times New Roman",serif;font-weight:400;font-variation-settings:"opsz" 28;font-optical-sizing:none;font-size:clamp(84px,13.5vw,200px);line-height:.92;letter-spacing:-.015em;color:#0d0d0d}
+.jx-dot{color:#7A1721}
+.jx-lead{margin:clamp(22px,2.8vw,38px) 0 0;max-width:620px;font-size:clamp(18px,1.55vw,21px);line-height:1.5;color:#0d0d0d;font-weight:400}
+.jx-latest{background:#fff}
+.jx-latest .jx-wrap{padding-top:clamp(40px,4.4vw,60px);padding-bottom:clamp(80px,9vw,130px)}
+.jx-sec{margin:0 0 clamp(22px,2.4vw,30px);font-size:13px;line-height:17px;letter-spacing:1.2px;text-transform:uppercase;color:#7A1721;font-weight:500}
+.jx-feat{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);column-gap:clamp(32px,4.4vw,64px);align-items:center}
+.jx-feat+.jx-feat{margin-top:clamp(56px,6vw,90px)}
+.jx-cover{margin:0;background:#0E0E0F}
+.jx-meta{margin:0 0 16px;font-size:13px;line-height:18px;letter-spacing:1px;text-transform:uppercase;color:#545454}
+.jx-meta time{letter-spacing:inherit}
+.jx-t{margin:0;font-family:"Bodoni Moda",Georgia,"Times New Roman",serif;font-weight:400;font-variation-settings:"opsz" 16;font-optical-sizing:none;font-size:clamp(32px,3.6vw,54px);line-height:1.08;letter-spacing:-.005em;text-wrap:balance}
+.jx-t a{color:#0d0d0d;text-decoration:none}
+.jx-t em{display:block;font-style:italic;color:#7A1721}
+.jx-t a:hover,.jx-t a:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:#7A1721}
+.jx-d{margin:18px 0 0;max-width:460px;font-size:17px;line-height:27px;color:#333}
+.jx-more{display:inline-block;margin:22px 0 0;font-size:15px;line-height:22px;letter-spacing:.2px;font-weight:500;color:#7A1721;text-decoration:none;border-bottom:1px solid transparent}
+.jx-more:hover,.jx-more:focus-visible{border-color:#7A1721}
+.jx-t a:focus-visible,.jx-more:focus-visible{outline:2px solid #7A1721;outline-offset:4px}
+@media(max-width:900px){.jx-feat{grid-template-columns:minmax(0,1fr);row-gap:28px}.jx-d{max-width:600px}}
+@media(max-width:560px){.jx-wrap{padding:0 20px}.jx-k{letter-spacing:2.2px;font-size:12px}.jx-t{font-size:clamp(30px,8.6vw,40px)}.jx-d{font-size:16px;line-height:25px}.jx-cover{margin:0 -20px}}
